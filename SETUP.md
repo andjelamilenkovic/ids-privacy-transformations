@@ -92,6 +92,11 @@ Hardware Requirements above) — use Google Colab instead.
 2. Download `trainset.parquet` and `testset.parquet` (CICIDS2017), and
    `trainset_2018.parquet` and `testset_2018.parquet` (CIC-IDS-2018).
 3. Place all four files in the `data/` folder of this project.
+4. *(Only for the robustness analyses in Sections 7 and 8 of
+   `ids_retraining_privacy_metrics.ipynb`)* Download the raw CICIDS2017
+   labelled flows (`GeneratedLabelledFlows.zip`, folder `TrafficLabelling`)
+   and place the eight `*.csv` files in `data/TrafficLabelling/`.
+   See `data/README.md`.
 
 ## Step 6 — Start Jupyter
 
@@ -108,29 +113,24 @@ A browser tab should open automatically. **If it doesn't**, copy the full
 URL printed in the command window (starting with `http://localhost:8888/...`)
 and paste it manually into your browser.
 
-## Step 7 — Fix file paths before running a notebook
+## Step 7 — Paths
 
-Before running either notebook, two things need to match **your** folder
-layout (the original paths are set for the authors' own machine):
+No path has to be edited. Both notebooks locate the repository folders
+automatically (`data/`, `models/`, `results/`) when they are started from
+`notebooks/` or from the repository root, and write every CSV and figure to
+`results/`.
 
-1. **`PATH` and `MODEL_PATH` variables** — in the first code cell of each
-   notebook, these must point to your local `data/` and `models/` folders
-   respectively. Any line that loads a model (`load_model(...)`) should
-   use `MODEL_PATH`, not `PATH`.
-2. **Results file paths** — any line reading a file from the `results/`
-   folder (e.g., `pd.read_csv('multiseed_summary.csv')`) needs the folder
-   included in the path (e.g., `pd.read_csv('results/multiseed_summary.csv')`),
-   unless you are running the notebook from inside the `results/` folder
-   itself.
-
-This applies to **both** `ids_complete_experiments.ipynb` and
-`ids_retraining_privacy_metrics.ipynb`.
-
-## Step 8 — Run the notebook
+## Step 8 — Run the notebooks
 
 1. In the Jupyter file browser, open the desired notebook from `notebooks/`.
-2. Menu: **Kernel → Restart & Run All**.
-3. Full execution takes approximately 20–30 minutes per notebook.
+2. `ids_complete_experiments.ipynb`: **Kernel → Restart & Run All**
+   (about 20–30 minutes).
+3. `ids_retraining_privacy_metrics.ipynb`: run the cells **from the top, one
+   section at a time**, rather than "Run All". This notebook trains several
+   hundred models and takes **many hours** in total (see the table in its first
+   cell). Long cells save every finished run to `results/` and resume
+   automatically after an interruption. Keep at least 16 GB of RAM free
+   (32 GB recommended) and about 15 GB of free disk space.
 
 ## Alternative: Google Colab (for computers without AVX support)
 
@@ -143,5 +143,5 @@ This applies to **both** `ids_complete_experiments.ipynb` and
    into the Colab session (they will appear under `/content/`). Note:
    these files are deleted when the session ends and must be re-uploaded
    each time you reopen the notebook.
-5. In the first code cell, set `PATH` and `MODEL_PATH` to `/content/`.
-6. Menu: **Runtime → Run all**.
+5. Recreate the folder layout `data/`, `models/savedmodel/savedmodel/`, `results/` under `/content/` and start the notebook from `/content/notebooks/` or `/content/`.
+6. Run the cells as described in Step 8. Colab sessions are limited in time and memory, so the long notebook may need several sessions.

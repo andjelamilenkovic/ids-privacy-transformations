@@ -4,109 +4,118 @@ Code and experiments for **"Balancing Privacy and Detection Utility in
 Flow-Based Intrusion Detection: A Cross-Dataset Study of Progressive
 Feature Transformations."**
 
-This repository implements and evaluates a set of progressive
-privacy-preserving feature transformations (S0–S4) for a flow-based
-intrusion detection system (IDS), under both **frozen-model** and
-**retrained-model** deployment protocols. Experiments are conducted on
-CICIDS2017, with cross-dataset validation on CIC-IDS-2018.
+The repository implements five progressive, privacy-oriented feature
+transformations (S0–S4) for flow-based intrusion detection and evaluates them
+on CICIDS2017, with cross-dataset validation on CIC-IDS-2018, under two
+deployment settings:
+
+* **frozen model** – a pre-trained classifier is applied to transformed test data;
+* **retrained model** – a new classifier is trained from scratch on transformed
+  training data (five seeds, per-scenario feature scaling).
+
+Further analyses: numerical privacy metrics (entropy, distinct values),
+service and OS-inference attacks, reconstruction of suppressed features,
+Laplace-noise and DP-condensation baselines, and robustness checks
+(train/test duplicates, temporal split, Random Forest, computational cost).
+
+| ID | Transformation |
+|---|---|
+| S0 | Original feature space (baseline) |
+| S1 | Destination-port bucketing |
+| S2 | S1 + 10 ms temporal binning |
+| S3 | S2 + suppression of OS-fingerprinting features |
+| S4 | Strict minimisation (nine aggregate features) |
 
 ## Repository structure
 
 ```
 ids-privacy-transformations/
 ├── notebooks/
-│   ├── ids_complete_experiments.ipynb        # Main experiments: S0–S4, E5 (temporal
-│   │                                          # generalization sensitivity), E6
-│   │                                          # (feature-group ablation)
-│   └── ids_retraining_privacy_metrics.ipynb  # Retrained-model protocol, privacy
-│                                              # metrics, and CIC-IDS-2018 cross-
-│                                              # dataset validation
+│   ├── ids_complete_experiments.ipynb        # Frozen model: S0–S4, E5 (temporal
+│   │                                          # generalisation), E6 (feature-group ablation)
+│   └── ids_retraining_privacy_metrics.ipynb  # Retraining, privacy metrics, attacks,
+│                                              # baselines, CIC-IDS-2018, robustness, cost
 ├── models/
-│   ├── savedmodel/            # Original pre-trained (frozen) IDS classifier
-│   ├── retrained_S0.keras     # Retrained models per scenario (CICIDS2017)
-│   ├── retrained_S1.keras
-│   ├── retrained_S2.keras
-│   ├── retrained_S3.keras
-│   ├── retrained_S4.keras
-│   └── 2018/
-│       ├── retrained_2018_S0.keras  # Retrained models per scenario (CIC-IDS-2018)
-│       ├── retrained_2018_S1.keras
-│       ├── retrained_2018_S2.keras
-│       ├── retrained_2018_S3.keras
-│       └── retrained_2018_S4.keras
-├── figures/                # All figures reported in the paper
-├── results/
-│   ├── multiseed_results.csv  # Per-run results: 5 scenarios × 5 seeds (25 runs)
-│   ├── multiseed_summary.csv  # Aggregated mean ± std per scenario
-│   └── results_2018.json      # CIC-IDS-2018 cross-dataset results
+│   └── savedmodel/            # Pre-trained (frozen) IDS classifier
+├── figures/                   # Figures 1–3 of the paper
+├── results/                   # CSV tables and figures written by the notebooks
 ├── data/
-│   └── README.md           # Links and instructions to obtain train/test data
+│   └── README.md              # How to obtain the data
 ├── requirements.txt
-├── SETUP.md                # Detailed setup guide and troubleshooting
+├── SETUP.md                   # Step-by-step setup and troubleshooting
 ├── LICENSE
 └── README.md
 ```
 
+Retrained models are **not** stored in the repository; the notebooks train
+them from the data. Every table and figure produced by the notebooks is
+written to `results/`.
+
 ## Requirements
 
-- **Python 3.11.x** (newer versions are not supported — see `SETUP.md`)
-- A CPU with **AVX/AVX2 support** (standard on any machine from 2013 onward;
-  low-power CPUs such as Intel Atom/Celeron/Pentium "N"-series are not
-  supported). Google Colab can be used as a free alternative if your
-  hardware does not meet this requirement.
+* **Python 3.11.x** (see `SETUP.md`).
+* A CPU with AVX/AVX2 support (any standard machine from 2013 onwards).
+* **Memory and time.** `ids_complete_experiments.ipynb` needs about 20–30
+  minutes. `ids_retraining_privacy_metrics.ipynb` trains several hundred models
+  on 2.2 million (CICIDS2017) and 2.5 million (CIC-IDS-2018) flows; plan for
+  many hours, **32 GB RAM recommended (16 GB minimum)** and about 15 GB of free
+  disk space. Long cells save each finished run and resume automatically.
 
 ## Data availability
 
-Preprocessed train/test data for both datasets are hosted on Zenodo due to
-file size constraints. See `data/README.md` for download links and
-placement instructions.
+Preprocessed train/test data are hosted on Zenodo because of their size:
 
-- **CICIDS2017**: https://doi.org/10.5281/zenodo.22339804
-- **CIC-IDS-2018**: https://doi.org/10.5281/zenodo.22543338
+* **CICIDS2017**: https://doi.org/10.5281/zenodo.22339804
+* **CIC-IDS-2018**: https://doi.org/10.5281/zenodo.22543338
 
-Raw data sources and required citations for both datasets are listed in
-`data/README.md`.
+Place the four `.parquet` files in `data/`. Two robustness analyses
+(temporal split and the OS-inference attack) also need the raw CICIDS2017
+`TrafficLabelling` CSV files; see `data/README.md` for details and citations.
 
 ## Model attribution
 
-The original pre-trained (frozen) IDS classifier (`models/savedmodel/`) was
-provided by Marija S. Milošević, used with permission, and is based on the
-architecture described in:
+The pre-trained (frozen) classifier in `models/savedmodel/` was provided by
+Marija S. Milošević, used with permission, and follows the approach of:
 
 > M.S. Milosevic, V.M. Ciric. "Extreme minority class detection in
 > imbalanced data for network intrusion." *Computers & Security*
 > 2022;123:102940. https://doi.org/10.1016/j.cose.2022.102940
 
-Model architecture: feed-forward neural network, 5 hidden layers
-(90-75-60-45-30 neurons), ReLU activations, softmax output over the
-traffic classes of each respective dataset.
+Architecture: feed-forward network with two hidden layers (90 and 50 ReLU
+units) and a softmax output over the 15 CICIDS2017 traffic classes. The
+retrained models use the same architecture.
 
 ## How to run
 
-1. Install Python 3.11.x and the required packages:
-   ```
-   pip install -r requirements.txt
-   ```
-2. Download the datasets from Zenodo (see above) and place them in `data/`.
-3. Open `notebooks/ids_complete_experiments.ipynb` in Jupyter, update the
-   `PATH` and `MODEL_PATH` variables in the first cell to point to your
-   local `data/` and `models/` folders, then run all cells
-   (**Kernel → Restart & Run All**). Full execution takes approximately
-   20–30 minutes.
-4. For the retrained-model protocol, privacy metrics, and CIC-IDS-2018
-   cross-dataset validation, run
-   `notebooks/ids_retraining_privacy_metrics.ipynb` following the same steps.
+1. Install Python 3.11 and the packages (`pip install -r requirements.txt`);
+   see `SETUP.md` for Windows-specific notes.
+2. Download the four `.parquet` files from Zenodo into `data/`.
+3. Start Jupyter and open a notebook from `notebooks/`. No path needs to be
+   edited: the notebooks find `data/`, `models/` and `results/` automatically.
+4. `ids_complete_experiments.ipynb`: **Kernel → Restart & Run All**.
+5. `ids_retraining_privacy_metrics.ipynb`: run the cells from the top, one
+   section at a time. The first cell lists the sections and the approximate
+   run time of each long cell.
 
-**For detailed step-by-step instructions, including environment setup and
-troubleshooting common issues, see [SETUP.md](SETUP.md).**
+## Reproducibility notes
+
+* Seeds `42, 7, 13, 21, 99` are used for all multi-seed experiments; the
+  retrained models use a StandardScaler fitted on the transformed training
+  data of each scenario.
+* CIC-IDS-2018 is evaluated on a class-aware training sample and the full test
+  file (see the notebook for the sampling rule).
+* Macro F1 is sensitive to classes with very few test flows (for example
+  Heartbleed and Infiltration). The paper therefore reports means and standard
+  deviations over five seeds, and some analyses also report Macro F1 without
+  these classes. Individual runs can differ between machines and TensorFlow
+  builds.
 
 ## Citation
 
-If you use this code or the accompanying data in your research, please cite
-our paper (citation to be added upon publication) and the original dataset
-sources listed in `data/README.md`.
+If you use this code or the data, please cite the paper (citation to be added
+upon publication) and the original dataset sources listed in `data/README.md`.
 
 ## License
 
-Code in this repository is released under the MIT License (see `LICENSE`).
-Data hosted on Zenodo is released under CC-BY-4.0.
+Code is released under the MIT License (see `LICENSE`). Data hosted on
+Zenodo is released under CC-BY-4.0.

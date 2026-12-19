@@ -216,3 +216,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Project-specific ---
+# Data files are hosted on Zenodo (see data/README.md); never commit them
+data/*.parquet
+data/TrafficLabelling/
+# Re-trained models are re-created by the notebooks
+models/*.keras
+models/2018/
+# Local environments / OS files
+venv/
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

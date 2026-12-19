@@ -103,7 +103,7 @@ Pygments==2.20.0
 pyparsing==3.3.2
 python-dateutil==2.9.0.post0
 python-json-logger==4.1.0
-pywinpty==3.0.3
+pywinpty==3.0.3; sys_platform == "win32"
 PyYAML==6.0.3
 pyzmq==27.1.0
 referencing==0.37.0
@@ -125,7 +125,7 @@ tensorboard==2.15.2
 tensorboard-data-server==0.7.2
 tensorflow==2.15.0
 tensorflow-estimator==2.15.0
-tensorflow-intel==2.15.0
+tensorflow-intel==2.15.0; sys_platform == "win32"
 tensorflow-io-gcs-filesystem==0.31.0
 termcolor==3.3.0
 terminado==0.18.1
