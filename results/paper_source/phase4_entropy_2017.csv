@@ -1,0 +1,6 @@
+Scenario,Mean raw entropy (bits),Mean normalized entropy,Mean distinct values
+S0,5.137,0.399,54036
+S1,4.693,0.425,50685
+S2,3.083,0.365,2342
+S3,1.103,0.148,690
+S4,0.0,0.0,1

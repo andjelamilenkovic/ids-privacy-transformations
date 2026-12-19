@@ -1,0 +1,11 @@
+file,group,variant,diff,ci_low,ci_high,welch_p,tost_p_0.02,noninf_p_0.02,tost_p_0.03,noninf_p_0.03,tost_p_0.05,noninf_p_0.05
+2018_classaware_results.csv,-,all classes,0.09454,0.05941,0.12967,0.0003,0.99934,0.99934,0.99848,0.99848,0.99025,0.99025
+2018_classaware_results.csv,-,without micro classes,0.09785,0.073,0.1227,2e-05,0.99995,0.99995,0.99988,0.99988,0.99892,0.99892
+multiseed_results_2018_scaled.csv,-,all classes,0.03518,0.02271,0.04764,0.00058,0.9874,0.9874,0.82864,0.82864,0.01375,0.01375
+multiseed_results_2018_scaled.csv,-,without micro classes,0.04158,0.02732,0.05585,0.00044,0.9948,0.9948,0.95326,0.95326,0.09842,0.09842
+multiseed_results_scaled_perscenario.csv,-,all classes,0.02436,0.00092,0.0478,0.04412,0.67152,0.67152,0.28434,0.28434,0.01861,0.01861
+multiseed_results_scaled_perscenario.csv,-,without micro classes,0.0129,0.0033,0.02251,0.01733,0.05924,0.05924,0.00264,0.00264,6e-05,6e-05
+temporal_results_2017.csv,"('random',)",all classes,0.017,-0.00883,0.04283,0.16343,0.39566,0.39566,0.13625,0.13625,0.00969,0.00969
+temporal_results_2017.csv,"('random',)",without micro classes,0.00421,0.00061,0.0078,0.02735,1e-05,1e-05,0.0,0.0,0.0,0.0
+temporal_results_2017.csv,"('temporal',)",all classes,0.02313,-0.02117,0.06744,0.25912,0.56357,0.56357,0.36344,0.36344,0.09828,0.09828
+temporal_results_2017.csv,"('temporal',)",without micro classes,0.00292,-0.00464,0.01048,0.36731,0.00104,0.00104,0.00012,0.00012,1e-05,1e-05

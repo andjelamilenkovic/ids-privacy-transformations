@@ -1,0 +1,8 @@
+Suppressed feature,R² from all remaining S3 features,R² from Packet Length group only
+SYNFlagCount,1.0,0.956
+RSTFlagCount,0.986,0.072
+FwdHeaderLength,-0.844,-2.922
+BwdHeaderLength,0.412,-4.549
+Init_Win_bytes_forward,0.795,0.669
+Init_Win_bytes_backward,0.546,0.293
+min_seg_size_forward,-0.0,-0.0

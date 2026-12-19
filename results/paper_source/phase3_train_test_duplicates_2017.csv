@@ -1,0 +1,16 @@
+Klasa,Test flow-ova,Ima blizanca u train-u,%
+PortScan,31837,18665,58.6
+SSH-Patator,1196,569,47.6
+FTP-Patator,1584,454,28.7
+DoSHulk,46259,11555,25.0
+BENIGN,453978,49780,11.0
+DoSslowloris,1146,104,9.1
+DoSSlowhttptest,1103,57,5.2
+WebAttack-BruteForce,299,13,4.3
+Bot,378,3,0.8
+DoSGoldenEye,2055,2,0.1
+DDoS,25603,4,0.0
+Heartbleed,3,0,0.0
+Infiltration,5,0,0.0
+WebAttack-SqlInjection,4,0,0.0
+WebAttack-XSS,126,0,0.0

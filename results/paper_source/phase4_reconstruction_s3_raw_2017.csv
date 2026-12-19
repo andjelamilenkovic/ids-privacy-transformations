@@ -1,0 +1,8 @@
+Suppressed feature,min,p1,median,p99,max,negative values,distinct,R² clipped (all remaining),Spearman ρ (all remaining),R² clipped (Packet Length only),Spearman ρ (Packet Length only),Exact copy in 2017,Exact copy in 2018
+SYNFlagCount,0.0,0.0,0.0,1.0,1.0,0,2,1.0,0.999,0.969,0.414,FwdPSHFlags (1.0000),FwdPSHFlags (1.0000)
+RSTFlagCount,0.0,0.0,0.0,0.0,1.0,0,2,,,,,—,ECEFlagCount (1.0000)
+FwdHeaderLength,-32212234632.0,20.0,64.0,1328.0,4644908.0,35,3771,0.992,0.959,0.892,0.895,—,—
+BwdHeaderLength,-1073741320.0,0.0,40.0,1524.0,5838440.0,22,3945,0.993,0.98,0.911,0.945,—,—
+Init_Win_bytes_forward,-1.0,-1.0,251.0,65535.0,65535.0,1001172,12144,0.79,0.945,0.663,0.92,—,—
+Init_Win_bytes_backward,-1.0,-1.0,-1.0,42780.0,65535.0,1439672,13110,0.642,0.897,0.355,0.777,—,—
+min_seg_size_forward,-536870661.0,20.0,24.0,40.0,138.0,35,28,0.582,0.733,0.495,0.67,—,—

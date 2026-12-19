@@ -1,0 +1,8 @@
+Suppressed feature,R² (clipped p1–p99),Spearman ρ (pred vs true),Share within 1% of range,Distinct values (train sample),Identical remaining features (share equal)
+SYNFlagCount,1.0,0.998,1.0,2,FwdPSHFlags (1.0000)
+RSTFlagCount,,,1.0,2,"ECEFlagCount (1.0000), BwdPSHFlags (0.9998), BwdURGFlags (0.9998), FwdAvgBytes/Bulk (0.9998), FwdAvgPackets/Bulk (0.9998), FwdAvgBulkRate (0.9998), BwdAvgBytes/Bulk (0.9998), BwdAvgPackets/Bulk (0.9998), BwdAvgBulkRate (0.9998), FwdURGFlags (0.9996), CWEFlagCount (0.9996)"
+FwdHeaderLength,0.946,0.731,0.297,790,—
+BwdHeaderLength,-0.0,,0.034,843,—
+Init_Win_bytes_forward,0.795,0.947,0.706,2440,—
+Init_Win_bytes_backward,0.624,0.93,0.788,2509,—
+min_seg_size_forward,-0.0,,0.0,14,—
