@@ -1,0 +1,13 @@
+method,variant,Retrained Macro F1,attack_withport,attack_noport
+Naš okvir (S0–S4),S0,0.694 ± 0.030,0.7376,0.533
+Naš okvir (S0–S4),S1,0.711 ± 0.011,0.5949,0.533
+Naš okvir (S0–S4),S2,0.714 ± 0.010,0.5953,0.5284
+Naš okvir (S0–S4),S3,0.711 ± 0.030,0.5852,0.4677
+Naš okvir (S0–S4),S4,0.489 ± 0.023,0.4238,0.4274
+Laplace šum,Laplace eps=100,0.703 ± 0.036,0.5765,0.5203
+Laplace šum,Laplace eps=10,0.694 ± 0.009,0.5509,0.5165
+Laplace šum,Laplace eps=1,0.662 ± 0.011,0.5131,0.5118
+Aleroud et al. [21],Aleroud k=10 eps=0.01,0.594 ± 0.009,0.5859,0.5396
+Aleroud et al. [21],Aleroud k=10 eps=1,0.687 ± 0.030,0.6508,0.536
+Aleroud et al. [21],Aleroud k=50 eps=0.01,0.546 ± 0.009,0.5743,0.5244
+Aleroud et al. [21],Aleroud k=50 eps=1,0.687 ± 0.014,0.6216,0.5333

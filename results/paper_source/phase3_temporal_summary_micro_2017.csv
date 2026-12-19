@@ -1,0 +1,9 @@
+,,macro_f1,macro_f1,macro_f1_12,macro_f1_12
+,,mean,std,mean,std
+split,scenario,,,,
+random,S0,0.713,0.014,0.793,0.003
+random,S3,0.681,0.038,0.79,0.001
+random,S4,0.495,0.033,0.598,0.007
+temporal,S0,0.625,0.015,0.705,0.004
+temporal,S3,0.619,0.008,0.703,0.002
+temporal,S4,0.447,0.029,0.552,0.03

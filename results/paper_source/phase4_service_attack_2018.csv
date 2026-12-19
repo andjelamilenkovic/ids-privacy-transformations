@@ -1,0 +1,11 @@
+dataset,scenario,adversary,accuracy,macro_f1,majority_acc
+CIC-IDS-2018,S0,with port,0.9989,0.7325,0.1786
+CIC-IDS-2018,S0,without port,0.9584,0.6396,0.1786
+CIC-IDS-2018,S1,with port,0.9953,0.6834,0.1786
+CIC-IDS-2018,S1,without port,0.9584,0.6396,0.1786
+CIC-IDS-2018,S2,with port,0.9955,0.686,0.1786
+CIC-IDS-2018,S2,without port,0.9591,0.6411,0.1786
+CIC-IDS-2018,S3,with port,0.9935,0.6584,0.1786
+CIC-IDS-2018,S3,without port,0.9503,0.5899,0.1786
+CIC-IDS-2018,S4,with port,0.93,0.5531,0.1786
+CIC-IDS-2018,S4,without port,0.93,0.5535,0.1786

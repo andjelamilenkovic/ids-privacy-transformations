@@ -1,0 +1,6 @@
+,mean,mean,std,std,retention_%,retention_%
+split,random,temporal,random,temporal,random,temporal
+scenario,,,,,,
+S0,0.7135,0.6254,0.0141,0.0151,100.0,100.0
+S3,0.6814,0.6195,0.0377,0.0077,95.5,99.1
+S4,0.4946,0.4466,0.0327,0.0287,69.3,71.4

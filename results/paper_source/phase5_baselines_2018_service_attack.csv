@@ -1,0 +1,11 @@
+method,adversary,accuracy,macro_f1
+S3,with port,0.9935,0.6593
+S3,without port,0.9501,0.5902
+Laplace eps=10,with port,0.9774,0.6141
+Laplace eps=10,without port,0.9566,0.5984
+Laplace eps=1,with port,0.9544,0.5858
+Laplace eps=1,without port,0.9543,0.5859
+DP condensation k=10 eps=1,with port,0.9928,0.6529
+DP condensation k=10 eps=1,without port,0.9619,0.6198
+DP condensation k=10 eps=0.01,with port,0.9735,0.621
+DP condensation k=10 eps=0.01,without port,0.9563,0.6073
