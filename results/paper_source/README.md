@@ -22,6 +22,11 @@ The notebooks in ../../notebooks write files of the same kind to ../ when they a
 | phase2_baseline_*.csv | Baselines (Laplace noise and DP condensation), CICIDS2017 |
 | phase3_stats*.csv, phase3_perclass_all_2017.csv, phase3_temporal_summary_*.csv | Statistics, per-class results and temporal summaries, CICIDS2017 |
 | phase4_corr_packetlength_suppressed_2017.csv | Correlation of suppressed features with the packet-length group |
+| phase4_entropy_2018.csv, phase4_service_attack_2018.csv | CIC-IDS-2018 entropy and service-inference attack |
+| phase5_baselines_2018_*.csv | Laplace and DP-condensation baselines, CIC-IDS-2018 |
+| phase2_baseline_*.csv | Baselines (Laplace noise and DP condensation), CICIDS2017 |
+| phase3_stats*.csv, phase3_perclass_all_2017.csv, phase3_temporal_summary_*.csv | Statistics, per-class results and temporal summaries, CICIDS2017 |
+| phase4_corr_packetlength_suppressed_2017.csv | Correlation of suppressed features with the packet-length group |
 
 Training is not bit-wise reproducible across runs, machines and TensorFlow builds.
 Re-running the notebooks therefore gives values that can differ from these files within the
